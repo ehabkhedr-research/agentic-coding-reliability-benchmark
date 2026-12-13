@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Agentic Coding Reliability Benchmark (ACRB / ER-002) in your research, please cite it using these metadata."
+title: "Agentic Coding Reliability Benchmark (ACRB): Multi-Trial Consistency, Flakiness Avoidance, and Regression-Penalized Evaluation"
+version: "0.1.0"
+date-released: "2026-12-13"
+license: "Apache-2.0"
+repository-code: "https://github.com/ehabkhedr-research/agentic-coding-reliability-benchmark"
+url: "https://ehabkhedr.com"
+authors:
+  - family-names: "Fathy"
+    given-names: "Ehab Khedr"
+    orcid: "https://orcid.org/0009-0004-9996-5407"
+keywords:
+  - "coding-agents"
+  - "reliability"
+  - "benchmark"
+  - "ai-agents"
+  - "evaluation"

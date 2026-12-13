@@ -1,0 +1,40 @@
+{
+  "title": "Agentic Coding Reliability Benchmark (ACRB): Multi-Trial Consistency, Flakiness Avoidance, and Regression-Penalized Evaluation",
+  "description": "An open-source, sandboxed evaluation framework (ER-002 / P2) assessing autonomous AI coding agents across Python, TypeScript, and Go on multi-trial consistency (Pass^k), Flakiness Index (FI), Test Regression Penalty (TRP), and composite Net Reliability Score (NRS).",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Fathy, Ehab Khedr",
+      "affiliation": "Ehab Khedr Research",
+      "orcid": "0009-0004-9996-5407"
+    }
+  ],
+  "keywords": [
+    "Coding Agents",
+    "Benchmark",
+    "AI Agents",
+    "Reliability",
+    "Pass^k",
+    "Sandbox",
+    "LLM Evaluation"
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/ehabkhedr-research/mcp-guardrail-lab",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://ehabkhedr.com/writing/mcp-guardrail-lab",
+      "relation": "isDocumentedBy"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://ehabkhedr.com",
+      "relation": "isDocumentedBy"
+    }
+  ]
+}
