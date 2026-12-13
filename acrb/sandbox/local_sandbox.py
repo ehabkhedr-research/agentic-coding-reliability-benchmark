@@ -233,18 +233,28 @@ class LocalProcessSandbox(BaseSandbox):
         """In-memory fallback if git apply fails. Avoids corrupting workspace files."""
         return False
 
-    def read_file(self, relative_path: str) -> str:
-        """Reads file relative to workspace path."""
+    def _resolve_workspace_path(self, relative_path: str) -> Path:
+        """Resolves a path strictly inside the sandbox workspace root."""
         if not self.workspace_path:
             raise FileNotFoundError("Workspace not initialized.")
-        target = self.workspace_path / relative_path
+        if "\x00" in relative_path:
+            raise ValueError("Null byte not permitted in workspace path.")
+        root = self.workspace_path.resolve()
+        target = (root / relative_path).resolve()
+        try:
+            target.relative_to(root)
+        except ValueError as exc:
+            raise PermissionError(f"Path escapes sandbox workspace: {relative_path}") from exc
+        return target
+
+    def read_file(self, relative_path: str) -> str:
+        """Reads file relative to workspace path."""
+        target = self._resolve_workspace_path(relative_path)
         return target.read_text(encoding="utf-8")
 
     def write_file(self, relative_path: str, content: str) -> None:
         """Writes file relative to workspace path."""
-        if not self.workspace_path:
-            raise FileNotFoundError("Workspace not initialized.")
-        target = self.workspace_path / relative_path
+        target = self._resolve_workspace_path(relative_path)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content, encoding="utf-8")
 
