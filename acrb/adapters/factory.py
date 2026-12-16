@@ -25,6 +25,8 @@ def create_adapter(
         binary = suffix or "aider"
         return CliAgentAdapter(binary=binary, config=cfg)
     elif prefix in ("http", "react", "openai"):
+        if suffix.startswith(("http://", "https://")):
+            return HttpAgentAdapter(endpoint_url=suffix, config=cfg)
         model = suffix or "gpt-4o"
         return HttpAgentAdapter(model=model, config=cfg)
     elif prefix == "mcp":

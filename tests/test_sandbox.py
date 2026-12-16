@@ -49,6 +49,10 @@ def test_sandbox_apply_valid_patch():
         patch_res = sandbox.apply_patch(patch)
         assert patch_res.success
         assert "return a + b" in (ws / "math_utils.py").read_text()
+
+        # Re-applying an already-applied patch (HttpAgentAdapter / CliAgentAdapter flow) succeeds via --reverse --check
+        reapply_res = sandbox.apply_patch(patch)
+        assert reapply_res.success
     finally:
         sandbox.teardown()
 

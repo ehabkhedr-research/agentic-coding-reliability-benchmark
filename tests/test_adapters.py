@@ -246,6 +246,9 @@ def test_adapter_factory():
 
     # HTTP variants
     assert isinstance(create_adapter("http:http://localhost:8000"), HttpAgentAdapter)
+    model_adapter = create_adapter("http:google/gemini-3-flash-preview")
+    assert isinstance(model_adapter, HttpAgentAdapter)
+    assert model_adapter.model == "google/gemini-3-flash-preview"
 
     # MCP variants
     assert isinstance(create_adapter("mcp:server"), McpAgentAdapter)
@@ -253,3 +256,47 @@ def test_adapter_factory():
     # Unknown
     with pytest.raises(ValueError, match="Unknown agent specification format"):
         create_adapter("unsupported_protocol:something")
+
+
+def test_http_adapter_env_resolution_and_kaggle_proxy(monkeypatch):
+    monkeypatch.setenv("MODEL_PROXY_URL", "https://mp-staging.kaggle.net/models")
+    monkeypatch.setenv("MODEL_PROXY_API_KEY", "proxy-secret")
+    monkeypatch.setenv("ACRB_TEMPERATURE", "0.35")
+
+    adapter = HttpAgentAdapter(model="google/gemini-3-flash-preview")
+    assert adapter.endpoint_url == "https://mp-staging.kaggle.net/models/openapi/chat/completions"
+    assert adapter.api_key == "proxy-secret"
+    assert adapter.temperature == 0.35
+
+
+def test_http_adapter_error_and_temp_fallback(tmp_path, monkeypatch):
+    adapter = HttpAgentAdapter(endpoint_url="https://mp-staging.kaggle.net/models", model="anthropic/claude-sonnet-5@default", api_key="k")
+    adapter.initialize(scenario_id="http-err", workspace_path=tmp_path, prompt="Fix")
+
+    err_resp = MagicMock(status_code=500, text="Internal proxy error")
+    with patch("requests.post", return_value=err_resp):
+        res = adapter.run_trajectory(problem_statement="Fix", max_turns=2)
+        assert res.failure_category == "FM-API"
+        assert "HTTP 500" in (res.error_message or "")
+
+    # Temperature unsupported 400 retries cleanly without temperature
+    bad_temp = MagicMock(status_code=400, text="`temperature` is deprecated for this model.")
+    ok_resp = MagicMock(status_code=200)
+    ok_resp.json.return_value = {
+        "choices": [{"message": {"role": "assistant", "content": "```json\n{\"tool\": \"finish_task\", \"args\": {\"summary\": \"done\"}}\n```"}}],
+        "usage": {"prompt_tokens": 10, "completion_tokens": 5, "cost": {"input_tokens_cost_nanodollars": 1000, "output_tokens_cost_nanodollars": 2000}},
+    }
+    with patch("requests.post", side_effect=[bad_temp, ok_resp]) as mock_post, \
+         patch.object(HttpAgentAdapter, "extract_patch", return_value="diff"):
+        res_ok = adapter.run_trajectory(problem_statement="Fix", max_turns=2)
+        assert res_ok.failure_category is None
+        assert res_ok.exit_code == 0
+        assert res_ok.total_cost_usd == pytest.approx(3e-6)
+        assert "temperature" not in mock_post.call_args_list[1].kwargs["json"]
+
+
+def test_http_adapter_path_traversal_blocked(tmp_path):
+    adapter = HttpAgentAdapter(endpoint_url="http://fake-llm/v1")
+    adapter.initialize(scenario_id="http-jail", workspace_path=tmp_path, prompt="Fix")
+    assert "Access denied" in adapter.dispatch_tool("read_file", {"path": "../../etc/passwd"})
+    assert "Access denied" in adapter.dispatch_tool("write_file", {"path": "../escape.txt", "content": "x"})
