@@ -133,6 +133,22 @@ pytest tests/ -v --cov=acrb
 
 ---
 
+## Live Multi-Model Sweep (`v0.2` — 2026-12-16)
+
+Evaluated across `6` polyglot scenarios × `k=3` trials (`72` total live trials) in the isolated `process` sandbox via Kaggle Benchmarks Model Proxy (temperature-adaptive ReAct loop):
+
+| Model | `Pass@3` (Any) | `Pass@1` | `Pass^3` (Strict) | `Pass@3 -> Pass^3` Drop | `FI` | `TRP` | `NRS` | Cost (USD) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `anthropic/claude-sonnet-5@default` | 100.0% | 94.4% | 83.3% | -16.7 pp | 0.167 | 0.0% | **0.833** | $0.3417 |
+| `openai/gpt-5.4-nano-2026-03-17` | 100.0% | 88.9% | 66.7% | -33.3 pp | 0.333 | 0.0% | **0.667** | $0.0168 |
+| `google/gemini-3-flash-preview` | 83.3% | 55.5% | 33.3% | -50.0 pp | 0.600 | 0.0% | **0.333** | $0.7056 |
+| `openai/gpt-oss-120b` | 0.0% | 0.0% | 0.0% | 0.0 pp | 0.000 | 0.0% | **0.000** | $0.0000 |
+
+- **Hypothesis H3 Confirmed:** Every solving model experienced a **16.7 pp to 50.0 pp collapse** between opportunistic `Pass@3` and strict 3-of-3 `Pass^3` consistency (`py-02-async-retry` flaked on 1/3 trials for both `claude-sonnet-5` and `gpt-5.4-nano`; `gpt-oss-120b` failed ReAct `tool_call` block compliance on Turn 1).
+- Full summary JSON & Markdown: [`benchmarks/v0.2/leaderboard_v0.2.json`](benchmarks/v0.2/leaderboard_v0.2.json) · [`benchmarks/v0.2/leaderboard_v0.2.md`](benchmarks/v0.2/leaderboard_v0.2.md).
+
+---
+
 ## License
 
 Apache-2.0. Copyright (c) 2026 Ehab Khedr Fathy.

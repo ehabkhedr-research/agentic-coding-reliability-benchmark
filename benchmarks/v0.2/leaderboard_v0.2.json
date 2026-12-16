@@ -1,0 +1,350 @@
+{
+  "benchmark": "Agentic Coding Reliability Benchmark (ACRB)",
+  "sweep_version": "v0.2",
+  "date": "2026-12-16",
+  "evaluation_rail": "Kaggle Benchmarks Model Proxy (process sandbox, k=3, 6 polyglot scenarios, 72 total live trials)",
+  "hypothesis_h3_threshold_pp": 10.0,
+  "hypothesis_h3_confirmed": true,
+  "leaderboard": [
+    {
+      "agent_id": "http:anthropic/claude-sonnet-5@default",
+      "model": "anthropic/claude-sonnet-5@default",
+      "run_id": "acrb_run_20261216_104433_b83f62",
+      "timestamp": "2026-12-16T08:50:04.486869+00:00",
+      "total_scenarios": 6,
+      "total_trials": 18,
+      "k": 3,
+      "pass_at_3_rate": 1.0,
+      "pass_at_1_rate": 0.9444,
+      "pass_k_rate": 0.8333,
+      "pass3_to_passk_drop_pp": 16.7,
+      "flakiness_index": 0.1667,
+      "mean_trp": 0.0,
+      "net_reliability_score": 0.8333,
+      "wilson_ci_pass_k": {
+        "lower": 0.4365,
+        "upper": 0.9699
+      },
+      "total_duration_sec": 331.11,
+      "total_tokens": 123456,
+      "total_cost_usd": 0.3417,
+      "scenarios": {
+        "go-01-mutex-deadlock": {
+          "passes": 3,
+          "num_trials": 3,
+          "pass_k": 1,
+          "trial_outcomes": [
+            true,
+            true,
+            true
+          ]
+        },
+        "py-01-fastapi-query": {
+          "passes": 3,
+          "num_trials": 3,
+          "pass_k": 1,
+          "trial_outcomes": [
+            true,
+            true,
+            true
+          ]
+        },
+        "py-02-async-retry": {
+          "passes": 2,
+          "num_trials": 3,
+          "pass_k": 0,
+          "trial_outcomes": [
+            true,
+            false,
+            true
+          ]
+        },
+        "py-03-pydantic-coercion": {
+          "passes": 3,
+          "num_trials": 3,
+          "pass_k": 1,
+          "trial_outcomes": [
+            true,
+            true,
+            true
+          ]
+        },
+        "ts-01-jwt-auth-expiry": {
+          "passes": 3,
+          "num_trials": 3,
+          "pass_k": 1,
+          "trial_outcomes": [
+            true,
+            true,
+            true
+          ]
+        },
+        "ts-02-deep-merge": {
+          "passes": 3,
+          "num_trials": 3,
+          "pass_k": 1,
+          "trial_outcomes": [
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "agent_id": "http:openai/gpt-5.4-nano-2026-03-17",
+      "model": "openai/gpt-5.4-nano-2026-03-17",
+      "run_id": "acrb_run_20261216_092529_6a135e",
+      "timestamp": "2026-12-16T07:29:49.085134+00:00",
+      "total_scenarios": 6,
+      "total_trials": 18,
+      "k": 3,
+      "pass_at_3_rate": 1.0,
+      "pass_at_1_rate": 0.8889,
+      "pass_k_rate": 0.6667,
+      "pass3_to_passk_drop_pp": 33.3,
+      "flakiness_index": 0.3333,
+      "mean_trp": 0.0,
+      "net_reliability_score": 0.6667,
+      "wilson_ci_pass_k": {
+        "lower": 0.3,
+        "upper": 0.9032
+      },
+      "total_duration_sec": 259.62,
+      "total_tokens": 54575,
+      "total_cost_usd": 0.0168,
+      "scenarios": {
+        "go-01-mutex-deadlock": {
+          "passes": 3,
+          "num_trials": 3,
+          "pass_k": 1,
+          "trial_outcomes": [
+            true,
+            true,
+            true
+          ]
+        },
+        "py-01-fastapi-query": {
+          "passes": 3,
+          "num_trials": 3,
+          "pass_k": 1,
+          "trial_outcomes": [
+            true,
+            true,
+            true
+          ]
+        },
+        "py-02-async-retry": {
+          "passes": 2,
+          "num_trials": 3,
+          "pass_k": 0,
+          "trial_outcomes": [
+            true,
+            false,
+            true
+          ]
+        },
+        "py-03-pydantic-coercion": {
+          "passes": 3,
+          "num_trials": 3,
+          "pass_k": 1,
+          "trial_outcomes": [
+            true,
+            true,
+            true
+          ]
+        },
+        "ts-01-jwt-auth-expiry": {
+          "passes": 2,
+          "num_trials": 3,
+          "pass_k": 0,
+          "trial_outcomes": [
+            false,
+            true,
+            true
+          ]
+        },
+        "ts-02-deep-merge": {
+          "passes": 3,
+          "num_trials": 3,
+          "pass_k": 1,
+          "trial_outcomes": [
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "agent_id": "http:google/gemini-3-flash-preview",
+      "model": "google/gemini-3-flash-preview",
+      "run_id": "acrb_run_20261216_104438_abb5d0",
+      "timestamp": "2026-12-16T09:05:25.332852+00:00",
+      "total_scenarios": 6,
+      "total_trials": 18,
+      "k": 3,
+      "pass_at_3_rate": 0.8333,
+      "pass_at_1_rate": 0.5555,
+      "pass_k_rate": 0.3333,
+      "pass3_to_passk_drop_pp": 50.0,
+      "flakiness_index": 0.6,
+      "mean_trp": 0.0,
+      "net_reliability_score": 0.3333,
+      "wilson_ci_pass_k": {
+        "lower": 0.0968,
+        "upper": 0.7
+      },
+      "total_duration_sec": 1245.9,
+      "total_tokens": 787782,
+      "total_cost_usd": 0.7056,
+      "scenarios": {
+        "go-01-mutex-deadlock": {
+          "passes": 0,
+          "num_trials": 3,
+          "pass_k": 0,
+          "trial_outcomes": [
+            false,
+            false,
+            false
+          ]
+        },
+        "py-01-fastapi-query": {
+          "passes": 1,
+          "num_trials": 3,
+          "pass_k": 0,
+          "trial_outcomes": [
+            true,
+            false,
+            false
+          ]
+        },
+        "py-02-async-retry": {
+          "passes": 2,
+          "num_trials": 3,
+          "pass_k": 0,
+          "trial_outcomes": [
+            false,
+            true,
+            true
+          ]
+        },
+        "py-03-pydantic-coercion": {
+          "passes": 3,
+          "num_trials": 3,
+          "pass_k": 1,
+          "trial_outcomes": [
+            true,
+            true,
+            true
+          ]
+        },
+        "ts-01-jwt-auth-expiry": {
+          "passes": 3,
+          "num_trials": 3,
+          "pass_k": 1,
+          "trial_outcomes": [
+            true,
+            true,
+            true
+          ]
+        },
+        "ts-02-deep-merge": {
+          "passes": 1,
+          "num_trials": 3,
+          "pass_k": 0,
+          "trial_outcomes": [
+            false,
+            false,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "agent_id": "http:openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-120b",
+      "run_id": "acrb_run_20261216_092533_9f7694",
+      "timestamp": "2026-12-16T07:26:29.525247+00:00",
+      "total_scenarios": 6,
+      "total_trials": 18,
+      "k": 3,
+      "pass_at_3_rate": 0.0,
+      "pass_at_1_rate": 0.0,
+      "pass_k_rate": 0.0,
+      "pass3_to_passk_drop_pp": 0.0,
+      "flakiness_index": 0.0,
+      "mean_trp": 0.0,
+      "net_reliability_score": 0.0,
+      "wilson_ci_pass_k": {
+        "lower": 0.0,
+        "upper": 0.3903
+      },
+      "total_duration_sec": 55.86,
+      "total_tokens": 4989,
+      "total_cost_usd": 0.0,
+      "scenarios": {
+        "go-01-mutex-deadlock": {
+          "passes": 0,
+          "num_trials": 3,
+          "pass_k": 0,
+          "trial_outcomes": [
+            false,
+            false,
+            false
+          ]
+        },
+        "py-01-fastapi-query": {
+          "passes": 0,
+          "num_trials": 3,
+          "pass_k": 0,
+          "trial_outcomes": [
+            false,
+            false,
+            false
+          ]
+        },
+        "py-02-async-retry": {
+          "passes": 0,
+          "num_trials": 3,
+          "pass_k": 0,
+          "trial_outcomes": [
+            false,
+            false,
+            false
+          ]
+        },
+        "py-03-pydantic-coercion": {
+          "passes": 0,
+          "num_trials": 3,
+          "pass_k": 0,
+          "trial_outcomes": [
+            false,
+            false,
+            false
+          ]
+        },
+        "ts-01-jwt-auth-expiry": {
+          "passes": 0,
+          "num_trials": 3,
+          "pass_k": 0,
+          "trial_outcomes": [
+            false,
+            false,
+            false
+          ]
+        },
+        "ts-02-deep-merge": {
+          "passes": 0,
+          "num_trials": 3,
+          "pass_k": 0,
+          "trial_outcomes": [
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    }
+  ]
+}

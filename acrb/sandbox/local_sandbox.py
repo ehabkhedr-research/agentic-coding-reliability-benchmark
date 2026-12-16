@@ -205,6 +205,22 @@ class LocalProcessSandbox(BaseSandbox):
         except (subprocess.TimeoutExpired, FileNotFoundError, subprocess.SubprocessError):
             pass
 
+        # Attempt 1b: Patch already applied directly in workspace (e.g., HttpAgentAdapter / CliAgentAdapter)
+        try:
+            rev = subprocess.run(
+                ["git", "apply", "--whitespace=nowarn", "--ignore-space-change", "--ignore-whitespace", "--reverse", "--check", "-"],
+                input=patch_content,
+                text=True,
+                cwd=str(self.workspace_path),
+                capture_output=True,
+                timeout=15,
+                env=sanitize_environment()
+            )
+            if rev.returncode == 0:
+                return PatchResult(success=True, hunks_applied=hunk_count)
+        except (subprocess.TimeoutExpired, FileNotFoundError, subprocess.SubprocessError):
+            pass
+
         # Attempt 2: `patch -p1` fallback
         try:
             proc = subprocess.run(
